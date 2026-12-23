@@ -19,6 +19,7 @@ def write_report(path: Path, evidence: list[Evidence], limits: Limits) -> None:
             {
                 **asdict(result),
                 "merchant": invoice.merchant,
+                "identity": invoice.identity,
                 "reference": invoice.reference,
                 "date": invoice.date,
                 "description": claim.description,
