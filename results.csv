@@ -8,7 +8,7 @@ id,category,amount_eur,decision,reasoning
 7,software,80.00,APPROVED,The EUR 80.00 business purchase falls within the EUR 200 limit for software.
 8,meal,18.00,MANUAL_REVIEW,Same document as #23. Check which claim is valid and prevent double payment.
 9,meal,95.00,REJECTED,Client meal of EUR 95.00 exceeds the EUR 80 limit.
-10,equipment,90.00,REJECTED,"The receipt lists ""Wireless game controller"", which conflicts with the stated business purpose."
+10,equipment,90.00,REJECTED,The items on the receipt conflict with the stated business purpose.
 11,services,60.00,MANUAL_REVIEW,The business purpose is unclear. Request an itemized description and the work activity it supported.
 12,equipment,200.00,APPROVED,The EUR 200.00 business purchase falls within the EUR 200 limit for equipment.
 13,transport,10.00,REJECTED,"Claimed EUR 30.00, but the document shows EUR 10.00."

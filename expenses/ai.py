@@ -3,6 +3,7 @@
 import hashlib
 import json
 import random
+import re
 import sys
 import time
 from pathlib import Path
@@ -71,7 +72,10 @@ def validate(raw: str, data: dict) -> Facts:
     if len(facts.kinds) != len(data["items"]):
         raise ValueError("Expected one classification per line item")
     name = facts.client_name.strip()
-    if name and (not facts.client_meal or name.casefold() not in data["description"].casefold()):
+    if name and (
+        not facts.client_meal
+        or not re.search(rf"(?<!\w){re.escape(name)}(?!\w)", data["description"], re.IGNORECASE)
+    ):
         raise ValueError("Unsubstantiated client name")
     return facts
 

@@ -29,11 +29,22 @@ class PolicyTests(TestCase):
             ("80", "Acme", "APPROVED"),
             ("80.01", "Acme", "REJECTED"),
             ("45", "", "REJECTED"),
+            ("45", "Client", "REJECTED"),
+            ("45", "the customer", "REJECTED"),
+            ("45", "N/A", "REJECTED"),
+            ("45", "Client Solutions GmbH", "APPROVED"),
         ]:
             with self.subTest(amount=amount, name=name):
                 self.assertEqual(
                     review([("Lunch", amount, "meal")], client=True, name=name).decision, expected
                 )
+
+    def test_conflict_does_not_blame_the_first_item(self):
+        row = review(
+            [("Keyboard", "40", "equipment"), ("Game", "10", "software")], purpose="conflict"
+        )
+        self.assertEqual(row.decision, "REJECTED")
+        self.assertNotIn("Keyboard", row.reasoning)
 
     def test_alcohol_on_a_small_line_still_blocks_client_meal(self):
         row = review([("Dinner", "45", "meal"), ("Wine", "5", "alcohol")], client=True, name="Acme")

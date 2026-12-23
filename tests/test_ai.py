@@ -82,6 +82,15 @@ class GeminiTests(TestCase):
         self.assertEqual(len(self.starts), 4)
         self.assertFalse(list(self.cache.iterdir()))
 
+    def test_client_name_must_not_be_a_fragment_of_another_word(self):
+        data = DATA | {"description": "Lunch with client, Acme"}
+        answer = ANSWER | {"client_meal": True, "client_name": "Ac"}
+        with self.assertRaises(ValueError):
+            validate(json.dumps(answer), data)
+        self.assertEqual(
+            validate(json.dumps(answer | {"client_name": "Acme"}), data).client_name, "Acme"
+        )
+
     def test_reject_fabricated_or_incomplete_output(self):
         for change in [
             {"kinds": []},

@@ -57,6 +57,15 @@ def room_check(invoice: Invoice, facts: Facts, limit: int) -> tuple[int, Decimal
     return nights, None
 
 
+def has_client_name(name: str) -> bool:
+    """A role or placeholder alone does not identify a client."""
+    roles = {"client", "clients", "customer", "customers", "guest", "company"}
+    placeholders = {"unknown", "unnamed", "name", "na", "n", "none", "unspecified"}
+    context = {"lunch", "dinner", "breakfast", "meal", "with", "business", "meeting"}
+    generic = roles | placeholders | context | {"a", "an", "the", "our", "my"}
+    return any(word not in generic for word in re.findall(r"[^\W\d_]+", name.casefold()))
+
+
 def decide(
     claim: Claim, invoice: Invoice, facts: Facts, limits: Limits, duplicates: list[str]
 ) -> Result:
@@ -92,7 +101,7 @@ def decide(
     if facts.purpose == "conflict":
         return result(
             "REJECTED",
-            f'The receipt lists "{invoice.items[0].label}", which conflicts with the stated business purpose.',
+            "The items on the receipt conflict with the stated business purpose.",
         )
     public = all(kind == "public_transport" for kind in facts.kinds)
     if facts.purpose == "unclear" and not public:
@@ -117,7 +126,7 @@ def decide(
     meal = totals.get("meal", Decimal(0))
     meal_limit = limits.client_meal if facts.client_meal else limits.meal
     meal_type = "Client meal" if facts.client_meal else "Meal"
-    if meal and facts.client_meal and not facts.client_name.strip():
+    if meal and facts.client_meal and not has_client_name(facts.client_name):
         return result("REJECTED", "Client meal claims require the client's name.")
     if meal > meal_limit:
         return result(
