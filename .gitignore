@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.cache/
+*.zip
+documents/
+claims.csv
+report.html
+replay.csv
+candidate.csv
+*.tmp
+.vscode/

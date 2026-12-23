@@ -1,0 +1,5 @@
+# Inclusive limits in EUR. Non-monetary rules live in expenses/policy.py.
+meal = 30
+client_meal = 80
+per_night = 120
+purchase = 200

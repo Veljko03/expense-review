@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Expense review · Example Ltd</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      --ink: #162d2d;
+      --muted: #566d70;
+      --line: #dae2e1;
+      --accent: #006957;
+    }
+    body {
+      margin: 0;
+      background: #f4f6f5;
+      color: var(--ink);
+      font:
+        15px/1.5 "Segoe UI",
+        Arial,
+        sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    main,
+    header > div {
+      max-width: 1440px;
+      margin: auto;
+      padding: 0 4%;
+    }
+    header {
+      background: #123736;
+      color: #fff;
+    }
+    header > div,
+    .between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header > div {
+      height: 60px;
+      font-size: 14px;
+    }
+    .brand {
+      display: flex;
+      gap: 11px;
+      align-items: center;
+      font-size: 16px;
+    }
+    header small {
+      color: #c9e5de;
+    }
+    h1 {
+      font-size: 32px;
+      letter-spacing: -1px;
+      margin: 25px 0 0;
+    }
+    h2 {
+      font-size: 21px;
+      letter-spacing: -0.5px;
+      margin: 6px 0;
+    }
+    h3,
+    th,
+    .label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+    }
+    h3 {
+      margin: 22px 0 6px;
+    }
+    p {
+      margin: 4px 0 12px;
+    }
+    small,
+    .muted {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    button {
+      border: 0;
+      background: none;
+      text-align: left;
+      padding: 0;
+    }
+    nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 22px 0;
+    }
+    nav button,
+    article,
+    aside,
+    input,
+    select {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    nav button {
+      padding: 14px 19px;
+    }
+    nav button[aria-pressed="true"] {
+      box-shadow: inset 0 0 0 1px var(--accent);
+      border-color: var(--accent);
+      background: #f6fffb;
+    }
+    nav strong {
+      display: block;
+      font-size: 28px;
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+    nav span {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    nav small {
+      display: block;
+      margin-top: 3px;
+    }
+    .dot {
+      display: inline-block;
+      border-radius: 100%;
+      width: 8px;
+      height: 8px;
+      background: currentColor;
+    }
+    .APPROVED {
+      color: #006349;
+      --bg: #dff5ea;
+    }
+    .REJECTED {
+      color: #a32d37;
+      --bg: #fde9e9;
+    }
+    .MANUAL_REVIEW {
+      color: #86510b;
+      --bg: #fff1d2;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      background: var(--bg);
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+    }
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.75fr) minmax(330px, 1fr);
+      gap: 18px;
+      align-items: start;
+      margin-bottom: 32px;
+    }
+    article {
+      overflow: hidden;
+    }
+    .tools {
+      display: flex;
+      gap: 10px;
+      padding: 15px;
+      flex-wrap: wrap;
+    }
+    input,
+    select {
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      min-width: 0;
+    }
+    input {
+      flex: 1 1 175px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      text-align: left;
+      font-size: 14px;
+    }
+    td,
+    th {
+      padding: 12px 14px;
+      border-top: 1px solid var(--line);
+    }
+    th {
+      background: #f7f9f9;
+    }
+    td small {
+      display: block;
+      max-width: 260px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    td:nth-child(3),
+    th:nth-child(3) {
+      text-align: right;
+      white-space: nowrap;
+    }
+    td:last-child {
+      width: 1%;
+    }
+    .name {
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+    tbody tr {
+      cursor: pointer;
+    }
+    tbody tr:hover,
+    nav button:hover {
+      background: #f0f8f6;
+    }
+    tr.selected {
+      background: #e7f5f1;
+      box-shadow: inset 4px 0 var(--accent);
+    }
+    aside {
+      padding: 22px;
+      position: sticky;
+      top: 12px;
+      max-height: calc(100vh - 24px);
+      overflow: auto;
+      overflow-wrap: anywhere;
+    }
+    .note {
+      background: #f1f5f5;
+      padding: 14px;
+      border-radius: 7px;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+    .line {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .line small {
+      display: block;
+    }
+    .line b {
+      white-space: nowrap;
+    }
+    a {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 14px;
+    }
+    details {
+      font-size: 13px;
+      padding: 14px 0;
+      color: var(--muted);
+    }
+    summary {
+      cursor: pointer;
+    }
+    #empty {
+      padding: 24px;
+      text-align: center;
+    }
+    .mismatch {
+      padding: 10px;
+      border-radius: 6px;
+      background: #fff0ee;
+      color: #912830;
+    }
+    .mismatch small {
+      color: inherit;
+      font-weight: 600;
+    }
+    #reset {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .count {
+      font-size: 13px;
+      color: var(--muted);
+      padding: 0 16px 12px;
+    }
+    #pdf {
+      display: inline-block;
+      margin-top: 8px;
+    }
+    #back {
+      display: none;
+    }
+    @media (max-width: 1000px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      aside {
+        position: static;
+        max-height: none;
+      }
+      #back {
+        display: block;
+        color: var(--accent);
+        margin-top: 18px;
+      }
+    }
+    @media (max-width: 650px) {
+      nav {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      nav button {
+        padding: 12px;
+      }
+      td,
+      th {
+        padding: 10px 6px;
+        font-size: 12px;
+      }
+      td small {
+        max-width: 105px;
+      }
+      .badge {
+        font-size: 11px;
+        padding: 4px 6px;
+      }
+      header small,
+      .badge .dot {
+        display: none;
+      }
+      aside {
+        padding: 16px;
+      }
+      h1 {
+        font-size: 27px;
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <b class="brand"
+        ><svg
+          width="24"
+          height="26"
+          viewBox="0 0 24 26"
+          fill="none"
+          stroke="#83e1bf"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path d="M3 2h18v22l-5-3-4 3-4-3-5 3zM7 8h10M7 13h7" /></svg
+        >Example Ltd</b
+      ><small>Finance &nbsp; / &nbsp; Expense review</small>
+    </div>
+  </header>
+  <main>
+    <h1>Expense review</h1>
+    <p class="muted" id="summary"></p>
+    <nav aria-label="Filter by decision"></nav>
+    <div class="workspace">
+      <article id="claims">
+        <div class="tools">
+          <input
+            id="query"
+            type="search"
+            placeholder="Search claims, merchants, items…"
+            aria-label="Search claims"
+          />
+          <select aria-label="Filter by category" id="category">
+            <option value="">All categories</option>
+          </select>
+        </div>
+        <div class="between count" hidden id="filtered">
+          <span id="shown" aria-live="polite"></span><button id="reset">Clear filters</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Merchant</th>
+              <th>EUR</th>
+              <th>Decision</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div id="empty" hidden>No matching claims. Try a different filter.</div>
+      </article>
+      <aside id="detail" aria-live="polite"></aside>
+    </div>
+  </main>
+  <script type="application/json" id="evidence">
+    /*DATA*/
+  </script>
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const { rows, limits } = JSON.parse($("#evidence").textContent);
+    const labels = {
+      ALL: "All claims",
+      APPROVED: "Approved",
+      MANUAL_REVIEW: "Manual review",
+      REJECTED: "Rejected",
+    };
+    const euro = (n) => Number(n).toLocaleString("en-IE", { style: "currency", currency: "EUR" });
+    const esc = (s) =>
+      String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+    const pretty = (s) => s[0].toUpperCase() + s.slice(1).replaceAll("_", " ");
+    const badge = (d) => '<span class="badge ' + d + '"><i class="dot"></i>' + labels[d] + "</span>";
+    let filter = "ALL",
+      selected = rows[0];
+    $("#summary").textContent =
+      rows.length +
+      " claims · " +
+      new Set(rows.map((r) => r.merchant + r.reference)).size +
+      " unique documents · All amounts in EUR";
+    for (const [key, label] of Object.entries(labels)) {
+      const group = rows.filter((r) => key === "ALL" || r.decision === key);
+      const amount = group.reduce((a, r) => a + Math.round(Number(r.amount_eur) * 100), 0);
+      const b = document.createElement("button");
+      b.innerHTML =
+        "<strong>" +
+        group.length +
+        '</strong><span class="' +
+        key +
+        '"><i class="dot"></i>' +
+        label +
+        "</span><small>" +
+        euro(amount / 100) +
+        " in documents</small>";
+      b.dataset.filter = key;
+      b.onclick = () => {
+        filter = key;
+        render();
+      };
+      $("nav").append(b);
+    }
+    for (const c of [...new Set(rows.map((r) => r.category))].sort())
+      $("#category").add(new Option(pretty(c), c));
+    function showDetail(r) {
+      const lines = r.items
+        .map(
+          ([name, kind, amount]) =>
+            '<div class="line"><span>' +
+            esc(name) +
+            "<small>" +
+            esc(pretty(kind)) +
+            "</small></span><b>" +
+            euro(amount) +
+            "</b></div>",
+        )
+        .join("");
+      const totals = Object.entries(r.totals)
+        .map(([kind, amount]) => esc(pretty(kind)) + " " + euro(amount))
+        .join(" · ");
+      $("#detail").innerHTML =
+        '<div class="between"><span class="label">Claim #' +
+        esc(r.id) +
+        "</span>" +
+        badge(r.decision) +
+        "</div>" +
+        "<h2>" +
+        esc(r.merchant) +
+        "</h2><small>" +
+        esc(r.reference) +
+        "<br>" +
+        esc(r.date) +
+        "</small><br>" +
+        '<a id="pdf" target="_blank" rel="noopener" href="' +
+        r.pdf +
+        '">Open original PDF ↗</a>' +
+        '<div class="note">' +
+        esc(r.reasoning) +
+        "</div>" +
+        "<h3>Claim description</h3><p>" +
+        esc(r.description) +
+        "</p>" +
+        '<div class="between ' +
+        (r.claimed !== r.amount_eur ? "mismatch" : "") +
+        '"><small>Claimed ' +
+        euro(r.claimed) +
+        "</small><b>PDF " +
+        euro(r.amount_eur) +
+        "</b></div>" +
+        "<h3>Invoice items · AI classification</h3>" +
+        lines +
+        '<p class="muted">' +
+        totals +
+        "</p><small>Purpose assessment · " +
+        esc(pretty(r.purpose)) +
+        "</small>" +
+        "<details><summary>Policy limits</summary>Meal " +
+        euro(limits.meal) +
+        " · Named client " +
+        euro(limits.client_meal) +
+        " · Night " +
+        euro(limits.per_night) +
+        " · Purchase " +
+        euro(limits.purchase) +
+        "</details>" +
+        '<a id="back" href="#claims">↑ Back to claims</a>';
+      $("#detail").scrollTop = 0;
+    }
+    function render() {
+      const search = $("#query").value.toLowerCase().trim(),
+        cat = $("#category").value;
+      const visible = rows.filter((r) => {
+        if (filter !== "ALL" && r.decision !== filter) return false;
+        if (cat && cat !== r.category) return false;
+        if (search.startsWith("#")) return r.id.toLowerCase() === search.slice(1);
+        return [r.merchant, r.description, r.reasoning, r.category, r.id, r.reference, ...r.items.flat()]
+          .join(" ")
+          .toLowerCase()
+          .includes(search);
+      });
+      $("#filtered").style.display = filter !== "ALL" || cat || search ? "flex" : "none";
+      $("#shown").textContent = visible.length + " of " + rows.length + " claims";
+      if (!visible.includes(selected)) selected = visible[0];
+      document
+        .querySelectorAll("nav button")
+        .forEach((b) => b.setAttribute("aria-pressed", b.dataset.filter === filter));
+      $("tbody").replaceChildren();
+      $("#empty").hidden = !!visible.length;
+      $("#detail").hidden = !visible.length;
+      for (const r of visible) {
+        const tr = document.createElement("tr");
+        tr.classList.toggle("selected", r === selected);
+        tr.innerHTML =
+          '<td class="muted">' +
+          esc(r.id) +
+          '</td><td><button class="name">' +
+          esc(r.merchant) +
+          "</button><small>" +
+          esc(pretty(r.category)) +
+          "</small></td><td>" +
+          euro(r.amount_eur) +
+          "</td><td>" +
+          badge(r.decision) +
+          "</td>";
+        tr.onclick = () => {
+          selected = r;
+          $("tr.selected")?.classList.remove("selected");
+          tr.classList.add("selected");
+          showDetail(r);
+          if (matchMedia("(max-width:1000px)").matches) $("#detail").scrollIntoView();
+        };
+        $("tbody").append(tr);
+      }
+      if (selected) showDetail(selected);
+    }
+    $("#query").oninput = render;
+    $("#category").onchange = render;
+    $("#reset").onclick = () => {
+      $("#query").value = "";
+      $("#category").value = "";
+      filter = "ALL";
+      render();
+    };
+    render();
+  </script>
+</html>

@@ -1,0 +1,41 @@
+id,category,amount_eur,decision,reasoning
+1,meal,22.00,REJECTED,"The receipt includes alcohol, which is excluded even for client meals."
+2,software,480.00,MANUAL_REVIEW,"Verify authorization for EUR 480.00, above the EUR 200 approval limit."
+3,accommodation,110.00,APPROVED,Room charges of EUR 110.00 for 1 night meet the EUR 120 nightly cap.
+4,meal,60.00,APPROVED,Client meal of EUR 60.00 is within the EUR 80 limit.
+5,services,150.00,APPROVED,The EUR 150.00 business purchase falls within the EUR 200 limit for services.
+6,meal,25.00,APPROVED,Meal of EUR 25.00 is within the EUR 30 limit.
+7,software,80.00,APPROVED,The EUR 80.00 business purchase falls within the EUR 200 limit for software.
+8,meal,18.00,MANUAL_REVIEW,Same document as #23. Check which claim is valid and prevent double payment.
+9,meal,95.00,REJECTED,Client meal of EUR 95.00 exceeds the EUR 80 limit.
+10,equipment,90.00,REJECTED,"The receipt lists ""Wireless game controller"", which conflicts with the stated business purpose."
+11,services,60.00,MANUAL_REVIEW,The business purpose is unclear. Request an itemized description and the work activity it supported.
+12,equipment,200.00,APPROVED,The EUR 200.00 business purchase falls within the EUR 200 limit for equipment.
+13,transport,10.00,REJECTED,"Claimed EUR 30.00, but the document shows EUR 10.00."
+14,software,49.00,APPROVED,The EUR 49.00 business purchase falls within the EUR 200 limit for software.
+15,equipment,-20.00,MANUAL_REVIEW,Credit note for EUR -20.00. Match it to the original expense and reconcile the refund.
+16,accommodation,115.00,APPROVED,Room charges of EUR 115.00 for 1 night meet the EUR 120 nightly cap.
+17,accommodation,140.00,APPROVED,Room charges of EUR 110.00 for 1 night meet the EUR 120 nightly cap. Other charges of EUR 30.00 are separate.
+18,equipment,450.00,MANUAL_REVIEW,"Verify authorization for EUR 450.00, above the EUR 200 approval limit."
+19,meal,24.80,APPROVED,Client meal of EUR 24.80 is within the EUR 80 limit.
+20,transport,14.00,APPROVED,The taxi fare matches the receipt and the trip has a stated business purpose.
+21,services,40.00,MANUAL_REVIEW,Same document as #25. Check which claim is valid and prevent double payment.
+22,accommodation,300.00,REJECTED,Room rate of EUR 150.00 per night exceeds the EUR 120 limit.
+23,meal,18.00,MANUAL_REVIEW,Same document as #8. Check which claim is valid and prevent double payment.
+24,transport,9.00,APPROVED,Public transport is covered and the fare matches the claim.
+25,services,40.00,MANUAL_REVIEW,Same document as #21. Check which claim is valid and prevent double payment.
+26,services,150.00,APPROVED,The largest category is services at EUR 120.00. The EUR 150.00 business purchase falls within the EUR 200 limit for services.
+27,services,100.00,APPROVED,The EUR 100.00 business purchase falls within the EUR 200 limit for services.
+28,meal,40.00,REJECTED,Meal of EUR 40.00 exceeds the EUR 30 limit.
+29,other,45.00,MANUAL_REVIEW,The business purpose is unclear. Request an itemized description and the work activity it supported.
+30,equipment,530.00,MANUAL_REVIEW,"The largest category is equipment at EUR 400.00. Verify authorization for EUR 530.00, above the EUR 200 approval limit."
+31,services,35.00,APPROVED,The EUR 35.00 business purchase falls within the EUR 200 limit for services.
+32,transport,12.00,APPROVED,Public transport is covered and the fare matches the claim.
+33,transport,12.00,MANUAL_REVIEW,The purpose of the ride at 03:10 is unclear. Verify the trip time and destination against the work itinerary.
+34,equipment,150.00,APPROVED,The EUR 150.00 business purchase falls within the EUR 200 limit for equipment.
+35,software,-12.00,MANUAL_REVIEW,Credit note for EUR -12.00. Match it to the original expense and reconcile the refund.
+36,services,120.00,APPROVED,The EUR 120.00 business purchase falls within the EUR 200 limit for services.
+37,transport,59.90,APPROVED,Public transport is covered and the fare matches the claim.
+38,software,12.00,APPROVED,The EUR 12.00 business purchase falls within the EUR 200 limit for software.
+39,transport,30.00,APPROVED,Public transport is covered and the fare matches the claim.
+40,meal,6.00,APPROVED,Meal of EUR 6.00 is within the EUR 30 limit.
